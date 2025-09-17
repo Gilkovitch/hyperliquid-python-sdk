@@ -211,10 +211,14 @@ class ReconnectableWebsocketManager(WebsocketManager):
         # Store base_url for reuse during reconnection
         self.base_url = base_url
         super().__init__(base_url, *args, **kwargs)
+
         # Override close and error handlers to trigger reconnection
         self.ws.on_close = self.on_close
         self.ws.on_error = self.on_error
+
         # Lock to protect shared state (queued_subscriptions, active_subscriptions)
+        # (ajoute ici ton initialisation de lock si nécessaire)
+
 
     def on_open(self, _ws):
         logging.debug("on_open")
